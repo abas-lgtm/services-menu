@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>اطلب موقعك أو منيو مطعمك بسهولة</title>
+<style>
+  :root {
+    --bg: #07090f;
+    --panel: #0d121e;
+    --panel-2: #141c2e;
+    --gold: #f0c45b;
+    --gold-dim: rgba(240, 196, 91, 0.14);
+    --emerald: #10b981;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --line: rgba(148, 163, 184, 0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 18% 0%, rgba(240, 196, 91, 0.14), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.12), transparent 45%),
+      var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    padding: 1.5rem 1rem 3.5rem;
+  }
+  .container { max-width: 640px; margin: 0 auto; }
+  .hero {
+    background: linear-gradient(155deg, var(--panel-2), var(--panel));
+    border: 1px solid rgba(240, 196, 91, 0.25);
+    border-radius: 24px;
+    padding: 1.6rem 1.35rem;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1.15rem;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--gold-dim);
+    color: var(--gold);
+    border: 1px solid rgba(240, 196, 91, 0.35);
+    padding: 0.28rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+  }
+  .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--emerald); box-shadow: 0 0 10px var(--emerald);
+  }
+  h1 { font-size: 1.52rem; line-height: 1.38; margin-bottom: 0.55rem; }
+  h1 span { color: var(--gold); }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 1.15rem;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.55rem;
+    margin-bottom: 1.2rem;
+  }
+  .step {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 0.7rem 0.65rem;
+    text-align: center;
+  }
+  .step-num {
+    display: inline-block;
+    background: var(--gold-dim);
+    color: var(--gold);
+    font-weight: 900;
+    font-size: 0.78rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-bottom: 0.35rem;
+  }
+  .step-text {
+    font-size: 0.78rem;
+    color: var(--text);
+    line-height: 1.45;
+    font-weight: 700;
+  }
+  .hero-actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0.7rem; }
+  .btn {
+    border: none; border-radius: 13px; padding: 0.8rem 1rem;
+    font-family: inherit; font-size: 0.9rem; font-weight: 800;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    transition: transform 0.12s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: linear-gradient(135deg, var(--gold), #eab308); color: #141005; }
+  .btn-outline { background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid var(--line); }
+  .filter-bar { display: flex; gap: 0.45rem; overflow-x: auto; padding-bottom: 0.35rem; margin-bottom: 1rem; scrollbar-width: none; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+    padding: 0.48rem 0.9rem; border-radius: 999px; font-family: inherit;
+    font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--gold-dim); color: var(--gold); border-color: rgba(240, 196, 91, 0.42); }
+  .cards { display: grid; gap: 0.85rem; }
+  .service-card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 20px; padding: 1.2rem 1.25rem;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .service-card.hidden { display: none; }
+  .service-card:hover { background: var(--panel-2); border-color: rgba(240, 196, 91, 0.35); transform: translateY(-2px); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.8rem; margin-bottom: 0.45rem; }
+  .service-name { font-size: 1.02rem; font-weight: 800; line-height: 1.45; }
+  .price-pill {
+    background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(240, 196, 91, 0.35);
+    padding: 0.28rem 0.75rem; border-radius: 10px; font-size: 0.85rem; font-weight: 900; white-space: nowrap;
+  }
+  .service-desc { color: var(--muted); font-size: 0.86rem; line-height: 1.6; margin-bottom: 0.85rem; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .meta { font-size: 0.78rem; color: var(--emerald); font-weight: 700; }
+  .order-btn { color: var(--gold); text-decoration: none; font-size: 0.86rem; font-weight: 800; }
+  .footer {
+    margin-top: 1.3rem; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 18px; padding: 1rem 1.2rem; text-align: center; color: var(--muted); font-size: 0.85rem;
+  }
+  .feedback { margin-top: 0.45rem; color: var(--gold); font-weight: 700; min-height: 1.2em; }
+  @media (max-width: 480px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <section class="hero">
+    <div class="badge"><span class="pulse"></span> هنا تطلب موقعك أو منيو مطعمك</div>
+    <h1>نسوي لك <span>موقعك أو منيو مشروعك</span> جاهز للزبائن</h1>
+    <p class="subtitle">إذا عندك مطعم، كافيه، محل، أو فكرة مشروع وتريد صفحة مرتبة تعرض خدماتك وأسعارك وتستقبل طلباتك على الواتساب — اختار الخدمة من جوة واطلبها مباشرة.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">اختار الخدمة وشوف سعرها</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">اضغط "اطلب الخدمة"</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">دز تفاصيلك ونبدي ننفذها</div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://wa.me/9647751474232?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D9%85%D9%84%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D9%85%D9%86%D9%8A%D9%88" target="_blank" rel="noopener">تواصل واتساب</a>
+      <button class="btn btn-outline" onclick="copyPhone()">نسخ رقم الواتساب</button>
+    </div>
+  </section>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterItems('all', this)">الكل</button>
+    <button class="filter-btn" onclick="filterItems('food', this)">المطاعم والكافيهات</button>
+    <button class="filter-btn" onclick="filterItems('projects', this)">المشاريع والصفحات</button>
+    <button class="filter-btn" onclick="filterItems('support', this)">التطوير والدعم</button>
+  </div>
+
+  <div class="cards">
+    <div class="service-card" data-cat="projects">
+      <div class="card-top">
+        <div class="service-name">مشروع ويب مخصص حسب الفكرة</div>
+        <div class="price-pill">75,000 د.ع</div>
+      </div>
+      <p class="service-desc">نسوي لك مشروع متكامل حسب فكرتك وتفاصيلك بواجهة مرتبة وتشتغل عدل على الموبايل والكمبيوتر.</p>
+      <div class="card-foot">
+        <span class="meta">تفصيل كامل حسب فكرتك</span>
+        <a class="order-btn" href="https://wa.me/9647751474232?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%88%D9%8A%D8%A8%20%D9%85%D8%AE%D8%B5%D8%B5%20(75%2C000%20%D8%AF.%D8%B9)" target="_blank" rel="noopener">اطلب الخدمة ←</a>
+      </div>
+    </div>
+
+    <div class="service-card" data-cat="food">
+      <div class="card-top">
+        <div class="service-name">منيو مطعم أو كافيه إلكتروني متكامل</div>
+        <div class="price-pill">35,000 د.ع</div>
+      </div>
+      <p class="service-desc">صفحة مرتبة لمطعمك أو كافيهك تعرض الأكلات والأسعار وزر طلب مباشر على الواتساب حتى الزبون يطلب بسهولة.</p>
+      <div class="card-foot">
+        <span class="meta">مناسب للمشاركة والـ QR</span>
+        <a class="order-btn" href="https://wa.me/9647751474232?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%85%D9%86%D9%8A%D9%88%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A3%D9%88%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20(35%2C000%20%D8%AF.%D8%B9)" target="_blank" rel="noopener">اطلب الخدمة ←</a>
+      </div>
+    </div>
+
+    <div class="service-card" data-cat="projects">
+      <div class="card-top">
+        <div class="service-name">صفحة تعريفية لعمل أو محل أو خدمة</div>
+        <div class="price-pill">45,000 د.ع</div>
+      </div>
+      <p class="service-desc">صفحة تعريفية تشرح شغلك وخدماتك وأوقات عملك للزبائن وتخليهم يتواصلون وياك مباشرة.</p>
+      <div class="card-foot">
+        <span class="meta">للمحلات والعيادات والخدمات</span>
+        <a class="order-btn" href="https://wa.me/9647751474232?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A%D8%A9%20%D9%84%D8%B9%D9%85%D9%84%20%D8%A3%D9%88%20%D9%85%D8%AD%D9%84%20(45%2C000%20%D8%AF.%D8%B9)" target="_blank" rel="noopener">اطلب الخدمة ←</a>
+      </div>
+    </div>
+
+    <div class="service-card" data-cat="projects">
+      <div class="card-top">
+        <div class="service-name">بطاقة أعمال رقمية احترافية</div>
+        <div class="price-pill">20,000 د.ع</div>
+      </div>
+      <p class="service-desc">بطاقة تعريفية خفيفة وسريعة تجمع اسمك، شغلك، وروابطك بمكان واحد تشاركها بنقرة.</p>
+      <div class="card-foot">
+        <span class="meta">تجهيز سريع</span>
+        <a class="order-btn" href="https://wa.me/9647751474232?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A9%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9%20(20%2C000%20%D8%AF.%D8%B9)" target="_blank" rel="noopener">اطلب الخدمة ←</a>
+      </div>
+    </div>
+
+    <div class="service-card" data-cat="support">
+      <div class="card-top">
+        <div class="service-name">تحديث وتعديل وتطوير موقع حالي</div>
+        <div class="price-pill">15,000 د.ع</div>
+      </div>
+      <p class="service-desc">نعدّل الأسعار والنصوص أو نضيف أقسام وروابط جديدة لصفحتك الحالية حسب حاجتك.</p>
+      <div class="card-foot">
+        <span class="meta">تعديلات وإضافات</span>
+        <a class="order-btn" href="https://wa.me/9647751474232?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB%20%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%85%D9%88%D9%82%D8%B9%20(15%2C000%20%D8%AF.%D8%B9)" target="_blank" rel="noopener">اطلب الخدمة ←</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>واتساب مباشر: <strong>07751474232</strong></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+</div>
+
+<script>
+function copyPhone() {
+  const num = '07751474232';
+  navigator.clipboard?.writeText(num).catch(() => {});
+  document.getElementById('feedback').textContent = 'تم نسخ الرقم: ' + num;
+}
+function filterItems(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.service-card').forEach(card => {
+    const show = cat === 'all' || card.dataset.cat === cat;
+    card.classList.toggle('hidden', !show);
+  });
+}
+</script>
+</body>
+  </html>
+      
